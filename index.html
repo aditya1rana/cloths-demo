@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="APEX — A luxury streetwear brand built for the hunt. Explore the new Spring Summer collection of premium oversized fits, utility jackets, and cargo pants." />
+  <title>APEX — Hunger Is A Lifestyle</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Archivo+Narrow:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <a href="#" class="nav-logo" aria-label="APEX Home">APEX</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#pieces">Shop</a></li>
+      <li><a href="#categories">Categories</a></li>
+    </ul>
+    <button class="nav-cta" id="nav-cta-btn" aria-label="Shop new arrivals">New Arrivals</button>
+    <button class="nav-cart" id="nav-cart-btn" aria-label="Open cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+      <span class="cart-badge" id="cart-badge" aria-label="0 items in cart">0</span>
+    </button>
+  </nav>
+
+  <!-- ─── HERO — TIGER ENGINE ──────────────────────────────────────── -->
+  <section class="hero-wrapper" id="hero-wrapper" aria-label="Hero animation section">
+    <div class="hero-sticky" id="hero-sticky">
+
+      <!-- Ambient (blurred background) canvas -->
+      <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+      <!-- Foreground animation canvas -->
+      <canvas id="tiger-canvas" aria-hidden="true"></canvas>
+
+      <!-- Hero overlay UI -->
+      <div class="hero-ui" id="hero-ui">
+        <div class="hero-eyebrow" id="hero-eyebrow">SS 2025 COLLECTION</div>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line" data-line="1">HUNGRY</span>
+          <span class="hero-line" data-line="2">FOR MORE</span>
+        </h1>
+        <p class="hero-sub" id="hero-sub">THE HUNT NEVER STOPS</p>
+        <div class="hero-scroll-hint" id="hero-scroll-hint" aria-label="Scroll to explore">
+          <span class="scroll-line"></span>
+          <span class="scroll-label">SCROLL</span>
+        </div>
+      </div>
+
+      <!-- Frame progress indicator -->
+      <div class="hero-progress" id="hero-progress" aria-hidden="true">
+        <div class="hero-progress-bar" id="hero-progress-bar"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 1: NEW SEASON COLLECTION ─────────────────────── -->
+  <section class="section collection-section" id="collection" aria-labelledby="collection-title">
+    <div class="collection-inner reveal-block">
+      <span class="eyebrow">New Season</span>
+      <h2 class="section-title" id="collection-title">Spring Summer<br>Collection</h2>
+      <p class="collection-desc">
+        Engineered for movement. Designed for dominance. Every piece in the SS25 lineup
+        carries the weight of intent — premium fabrics, aggressive silhouettes, built to outlast the chase.
+      </p>
+      <div class="btn-group">
+        <a href="#pieces" class="btn btn-dark" id="btn-shop-collection">Shop Collection</a>
+        <a href="#editorial" class="btn btn-outline" id="btn-lookbook">View Lookbook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 2: FEATURED PIECES ───────────────────────────── -->
+  <section class="section pieces-section" id="pieces" aria-labelledby="pieces-title">
+    <div class="pieces-header reveal-block">
+      <span class="eyebrow">Featured Pieces</span>
+      <h2 class="section-title" id="pieces-title">The Edit</h2>
+    </div>
+
+    <div class="carousel-wrapper" id="carousel-wrapper" aria-roledescription="carousel" aria-label="Featured products">
+      <div class="carousel-track" id="carousel-track" role="list">
+
+        <article class="product-card" id="product-1" role="listitem" aria-label="Oversized Hoodie">
+          <div class="product-img-wrap">
+            <img src="assets/oversized_hoodie.png" alt="Oversized Hoodie — premium black cotton fleece"
+              loading="lazy" />
+            <span class="product-badge">Bestseller</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Hoodies</span>
+            <h3 class="product-name">Oversized Hoodie</h3>
+            <span class="product-price">$185</span>
+            <div class="product-actions">
+              <button class="btn-add-cart" data-name="Oversized Hoodie" data-price="$185"
+                data-img="assets/oversized_hoodie.png" aria-label="Add Oversized Hoodie to cart">Add to Cart</button>
+              <button class="btn-buy-now" data-name="Oversized Hoodie" data-price="$185"
+                aria-label="Buy Oversized Hoodie now">Buy Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="product-2" role="listitem" aria-label="Heavyweight Tee">
+          <div class="product-img-wrap">
+            <img src="assets/heavyweight_tee.png" alt="Heavyweight Tee — thick cotton jersey" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <span class="product-category">T-Shirts</span>
+            <h3 class="product-name">Heavyweight Tee</h3>
+            <span class="product-price">$95</span>
+            <div class="product-actions">
+              <button class="btn-add-cart" data-name="Heavyweight Tee" data-price="$95"
+                data-img="assets/heavyweight_tee.png" aria-label="Add Heavyweight Tee to cart">Add to Cart</button>
+              <button class="btn-buy-now" data-name="Heavyweight Tee" data-price="$95"
+                aria-label="Buy Heavyweight Tee now">Buy Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="product-3" role="listitem" aria-label="Utility Jacket">
+          <div class="product-img-wrap">
+            <img src="assets/utility_jacket.png" alt="Utility Jacket — technical olive outerwear" loading="lazy" />
+            <span class="product-badge">New</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Outerwear</span>
+            <h3 class="product-name">Utility Jacket</h3>
+            <span class="product-price">$295</span>
+            <div class="product-actions">
+              <button class="btn-add-cart" data-name="Utility Jacket" data-price="$295"
+                data-img="assets/utility_jacket.png" aria-label="Add Utility Jacket to cart">Add to Cart</button>
+              <button class="btn-buy-now" data-name="Utility Jacket" data-price="$295"
+                aria-label="Buy Utility Jacket now">Buy Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="product-4" role="listitem" aria-label="Cargo Pants">
+          <div class="product-img-wrap">
+            <img src="assets/cargo_pants.png" alt="Cargo Pants — relaxed beige canvas" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <span class="product-category">Bottoms</span>
+            <h3 class="product-name">Cargo Pants</h3>
+            <span class="product-price">$175</span>
+            <div class="product-actions">
+              <button class="btn-add-cart" data-name="Cargo Pants" data-price="$175" data-img="assets/cargo_pants.png"
+                aria-label="Add Cargo Pants to cart">Add to Cart</button>
+              <button class="btn-buy-now" data-name="Cargo Pants" data-price="$175" aria-label="Buy Cargo Pants now">Buy
+                Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" id="product-5" role="listitem" aria-label="Track Shorts">
+          <div class="product-img-wrap">
+            <img src="assets/cargo_pants.png" alt="Track Shorts — nylon performance" loading="lazy" />
+            <span class="product-badge">Limited</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Shorts</span>
+            <h3 class="product-name">Track Shorts</h3>
+            <span class="product-price">$115</span>
+            <div class="product-actions">
+              <button class="btn-add-cart" data-name="Track Shorts" data-price="$115" data-img="assets/cargo_pants.png"
+                aria-label="Add Track Shorts to cart">Add to Cart</button>
+              <button class="btn-buy-now" data-name="Track Shorts" data-price="$115"
+                aria-label="Buy Track Shorts now">Buy Now</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Carousel Navigation -->
+      <div class="carousel-nav" aria-label="Carousel navigation">
+        <button class="carousel-btn" id="carousel-prev" aria-label="Previous product">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M13 4L7 10L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+        <span class="carousel-count" id="carousel-count" aria-live="polite">01 / 05</span>
+        <button class="carousel-btn" id="carousel-next" aria-label="Next product">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 3: CINEMATIC EDITORIAL BANNER ─────────────────── -->
+  <section class="section editorial-section" id="editorial" aria-label="Editorial fashion campaign">
+    <div class="editorial-banner" id="editorial-banner">
+      <div class="editorial-img-wrap">
+        <img src="assets/editorial_banner.png" alt="Fashion campaign — a model runs through golden dust and light" />
+      </div>
+      <div class="editorial-overlay">
+        <div class="editorial-text reveal-block">
+          <span class="eyebrow eyebrow-light">SS25 Campaign</span>
+          <h2 class="editorial-headline">
+            <span>RUN WILD</span>
+            <span>MOVE FAST</span>
+          </h2>
+          <p class="editorial-sub">Built for the hunt.</p>
+          <a href="#collection" class="btn btn-light" id="btn-editorial-cta">Shop the Look</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: SHOP CATEGORIES ───────────────────────────── -->
+  <section class="section categories-section" id="categories" aria-labelledby="categories-title">
+    <div class="categories-header reveal-block">
+      <span class="eyebrow">Shop By</span>
+      <h2 class="section-title" id="categories-title">Categories</h2>
+    </div>
+
+    <div class="categories-grid" role="list">
+
+      <article class="category-card" id="cat-men" role="listitem" aria-label="Shop Men">
+        <div class="category-img-wrap">
+          <img src="assets/category_men.png" alt="Male model in APEX streetwear" loading="lazy" />
+        </div>
+        <div class="category-label">
+          <h3>Men</h3>
+          <a href="#pieces" class="btn-category" id="btn-shop-men">Shop Men</a>
+        </div>
+      </article>
+
+      <article class="category-card" id="cat-women" role="listitem" aria-label="Shop Women">
+        <div class="category-img-wrap">
+          <img src="assets/category_women.png" alt="Female model in APEX streetwear" loading="lazy" />
+        </div>
+        <div class="category-label">
+          <h3>Women</h3>
+          <a href="#pieces" class="btn-category" id="btn-shop-women">Shop Women</a>
+        </div>
+      </article>
+
+      <article class="category-card" id="cat-kids" role="listitem" aria-label="Shop Kids">
+        <div class="category-img-wrap">
+          <img src="assets/category_kids.png" alt="Child model in APEX kids streetwear" loading="lazy" />
+        </div>
+        <div class="category-label">
+          <h3>Kids</h3>
+          <a href="#pieces" class="btn-category" id="btn-shop-kids">Shop Kids</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo" aria-label="Site footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">APEX</span>
+        <p class="footer-tagline">Hunger Is A Lifestyle.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul role="list">
+            <li><a href="#pieces">New Arrivals</a></li>
+            <li><a href="#pieces">Hoodies</a></li>
+            <li><a href="#pieces">Outerwear</a></li>
+            <li><a href="#pieces">Bottoms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul role="list">
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul role="list">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Social</h4>
+          <ul role="list">
+            <li><a href="#" aria-label="APEX on Instagram">Instagram</a></li>
+            <li><a href="#" aria-label="APEX on TikTok">TikTok</a></li>
+            <li><a href="#" aria-label="APEX on Twitter">Twitter</a></li>
+            <li><a href="#" aria-label="APEX on YouTube">YouTube</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 APEX. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── LOGIN MODAL ─────────────────────────────────────────── -->
+  <div class="modal-overlay" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-hidden="true">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Close login modal">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="modal-brand" aria-hidden="true">APEX</div>
+      <h2 class="modal-title" id="modal-title">Sign in to continue</h2>
+      <p class="modal-sub">Create an account or log in to complete your purchase.</p>
+      <form class="modal-form" id="login-form" novalidate>
+        <div class="form-field" id="field-email">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" placeholder="your@email.com" autocomplete="email"
+            required />
+          <span class="field-error" id="email-error" role="alert"></span>
+        </div>
+        <div class="form-field" id="field-password">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" name="password" placeholder="••••••••"
+              autocomplete="current-password" required />
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" id="pw-error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn-modal-submit" id="btn-modal-submit">Sign In &amp; Buy Now</button>
+      </form>
+      <p class="modal-divider"><span>or</span></p>
+      <button class="btn-modal-register" id="btn-modal-register">Create Account</button>
+      <p class="modal-terms">By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ─── CART SIDEBAR ──────────────────────────────────────────── -->
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <p>Your cart is empty.</p>
+      </div>
+      <ul class="cart-items" id="cart-items" role="list"></ul>
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-price">$0</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout">Checkout</button>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+  <!-- ─── TOAST ─────────────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="main.js" type="module"></script>
+</body>
+
+</html>
